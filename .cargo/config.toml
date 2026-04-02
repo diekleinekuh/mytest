@@ -1,0 +1,15 @@
+[build]
+target = "riscv32imac-esp-espidf"
+rustflags = [ "--cfg",  "espidf_time64",
+    #"-Cllvm-args=--enable-machine-outliner=never"
+] 
+
+[target.riscv32imac-esp-espidf]
+linker = "ldproxy"
+
+[unstable]
+build-std = ["std", "panic_abort"]
+
+[env]
+MCU="esp32c6"
+ESP_IDF_VERSION = "v5.5.3"
